@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobileHub - Repair & Sales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-color: #1e1b4b;
+            --light-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-brand i {
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+        }
+
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .hero-btn-primary {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+        }
+
+        .hero-btn-primary:hover {
+            background: #0891b2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .hero-btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .hero-btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .product-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Repair Form */
+        .repair-form-section {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            padding: 5rem 0;
+        }
+
+        .repair-form {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Status Badges */
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-progress {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card.accent {
+            background: linear-gradient(135deg, var(--accent-color), #0891b2);
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+            z-index: 1050;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding-top: 80px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Admin Sidebar */
+        .admin-sidebar {
+            background: linear-gradient(180deg, var(--dark-color), var(--primary-color));
+            min-height: calc(100vh - 80px);
+            padding: 2rem 0;
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-nav-link:hover, .admin-nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--accent-color);
+        }
+
+        .admin-nav-link i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+            }
+
+            .stat-number {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Table Styles */
+        .table-modern {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-modern thead th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 1rem;
+        }
+
+        .table-modern thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        .table-modern thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .table-modern tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-modern tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Booking Status Steps */
+        .status-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .status-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e5e7eb;
+        }
+
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .step-circle.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .step-circle.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Loader */
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e5e7eb;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="bi bi-phone-fill"></i> MobileHubbyMrNoor
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showPage('home')" data-page="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('products')" data-page="products">Shop Mobiles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('repair')" data-page="repair">Repair Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')" data-page="contact">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item" id="authNav">
+                        <a class="nav-link" href="#" onclick="showPage('login')"><i class="bi bi-person-circle"></i> Login</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#" onclick="toggleCart()">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="page-home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content animate-fade-in">
+                        <h1>Expert Mobile Repair & Premium Phones</h1>
+                        <p>Your one-stop destination for mobile repair services and brand new smartphones at the best prices. Fast, reliable, and professional service guaranteed.</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <button class="hero-btn hero-btn-primary" onclick="showPage('repair')">
+                                <i class="bi bi-tools"></i> Book Repair
+                            </button>
+                            <button class="hero-btn hero-btn-outline" onclick="showPage('products')">
+                                <i class="bi bi-bag"></i> Shop Now
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center mt-5 mt-lg-0">
+                        <div class="position-relative">
+                            <i class="bi bi-phone-fill" style="font-size: 15rem; color: rgba(255,255,255,0.2);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold" style="color: var(--dark-color);">Why Choose Us?</h2>
+                    <p class="text-muted">We provide the best services for all your mobile needs</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+                            <h4 class="fw-bold">Expert Repairs</h4>
+                            <p class="text-muted">Our certified technicians can fix any mobile issue with precision and care.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            <h4 class="fw-bold">Fast Service</h4>
+                            <p class="text-muted">Most repairs completed within 24-48 hours. Same day service available.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4 class="fw-bold">Warranty Included</h4>
+                            <p class="text-muted">All repairs and products come with our comprehensive warranty.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="py-5 bg-white">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold" style="color: var(--dark-color);">Featured Phones</h2>
+                    <a href="#" onclick="showPage('products')" class="btn btn-outline-primary rounded-pill">View All</a>
+                </div>
+                <div class="row g-4" id="featuredProducts">
+                    <!-- Products loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Repair Services Preview -->
+        <div class="repair-form-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 text-white mb-4 mb-lg-0">
+                        <h2 class="fw-bold mb-4">Need Your Phone Fixed?</h2>
+                        <p class="mb-4">We repair all major brands including Apple, Samsung, OnePlus, Xiaomi, Oppo, Vivo, and more. Our services include:</p>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-info me-2"></i> Screen Replacement</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-info me-2"></i> Battery Replacement</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-info me-2"></i> Water Damage Repair</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-info me-2"></i> Software Issues</li>
+                            <li class="mb-3"><i class="bi bi-check-circle-fill text-info me-2"></i> Charging Port Repair</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="repair-form">
+                            <h4 class="fw-bold mb-4">Quick Repair Estimate</h4>
+                            <form id="quickRepairForm" onsubmit="submitQuickRepair(event)">
+                                <div class="mb-3">
+                                    <select class="form-select" id="quickBrand" required onchange="updateQuickModels()">
+                                        <option value="">Select Brand</option>
+                                        <option value="Apple">Apple</option>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="OnePlus">OnePlus</option>
+                                        <option value="Xiaomi">Xiaomi</option>
+                                        <option value="Oppo">Oppo</option>
+                                        <option value="Vivo">Vivo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <select class="form-select" id="quickModel" required>
+                                        <option value="">Select Model</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <select class="form-select" id="quickIssue" required onchange="updateQuickPrice()">
+                                        <option value="">Select Issue</option>
+                                        <option value="Screen Replacement" data-price="2500">Screen Replacement</option>
+                                        <option value="Battery Replacement" data-price="1000">Battery Replacement</option>
+                                        <option value="Charging Port" data-price="800">Charging Port</option>
+                                        <option value="Water Damage" data-price="1500">Water Damage</option>
+                                        <option value="Software Issue" data-price="500">Software Issue</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4 p-3 bg-light rounded-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Estimated Price:</span>
+                                        <span class="fs-4 fw-bold text-primary" id="quickPrice">₹0</span>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn add-to-cart-btn">
+                                    <i class="bi bi-calendar-check"></i> Book Now
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Page -->
+    <section id="page-products" class="page-section">
+        <div class="container py-5">
+            <div class="row">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="dashboard-card">
+                        <h5 class="fw-bold mb-3">Filters</h5>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Brand</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Apple" id="filterApple" onchange="filterProducts()">
+                                <label class="form-check-label" for="filterApple">Apple</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Samsung" id="filterSamsung" onchange="filterProducts()">
+                                <label class="form-check-label" for="filterSamsung">Samsung</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="OnePlus" id="filterOnePlus" onchange="filterProducts()">
+                                <label class="form-check-label" for="filterOnePlus">OnePlus</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Xiaomi" id="filterXiaomi" onchange="filterProducts()">
+                                <label class="form-check-label" for="filterXiaomi">Xiaomi</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Price Range</label>
+                            <select class="form-select" id="priceFilter" onchange="filterProducts()">
+                                <option value="">All Prices</option>
+                                <option value="0-15000">Under ₹15,000</option>
+                                <option value="15000-30000">₹15,000 - ₹30,000</option>
+                                <option value="30000-50000">₹30,000 - ₹50,000</option>
+                                <option value="50000-100000">Above ₹50,000</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-outline-primary w-100" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold">All Mobiles</h3>
+                        <div class="d-flex gap-2">
+                            <select class="form-select" style="width: auto;" id="sortProducts" onchange="sortProducts()">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-4" id="allProducts">
+                        <!-- Products loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="productModalBody">
+                    <!-- Product details loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Repair Services Page -->
+    <section id="page-repair" class="page-section">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Repair Services</h2>
+                <p class="text-muted">Professional repair services for all mobile brands</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="row g-4 mb-5" id="repairServices">
+                <!-- Services loaded dynamically -->
+            </div>
+
+            <!-- Booking Form -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="repair-form" style="box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <h4 class="fw-bold mb-4 text-center">Book a Repair</h4>
+                        <form id="repairBookingForm" onsubmit="submitRepairBooking(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="repairName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="repairPhone" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Mobile Brand</label>
+                                    <select class="form-select" id="repairBrand" required onchange="updateRepairModels()">
+                                        <option value="">Select Brand</option>
+                                        <option value="Apple">Apple</option>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="OnePlus">OnePlus</option>
+                                        <option value="Xiaomi">Xiaomi</option>
+                                        <option value="Oppo">Oppo</option>
+                                        <option value="Vivo">Vivo</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Model</label>
+                                    <select class="form-select" id="repairModel" required>
+                                        <option value="">Select Model</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Issue Type</label>
+                                <select class="form-select" id="repairIssue" required onchange="updateRepairPrice()">
+                                    <option value="">Select Issue</option>
+                                    <option value="Screen Replacement" data-price="2500">Screen Replacement - ₹2,500</option>
+                                    <option value="Battery Replacement" data-price="1000">Battery Replacement - ₹1,000</option>
+                                    <option value="Charging Port" data-price="800">Charging Port - ₹800</option>
+                                    <option value="Water Damage" data-price="1500">Water Damage Repair - ₹1,500</option>
+                                    <option value="Software Issue" data-price="500">Software Issue - ₹500</option>
+                                    <option value="Camera Repair" data-price="1200">Camera Repair - ₹1,200</option>
+                                    <option value="Speaker/Mic Issue" data-price="600">Speaker/Mic Issue - ₹600</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Additional Details</label>
+                                <textarea class="form-control" id="repairDetails" rows="3" placeholder="Describe your issue in detail..."></textarea>
+                            </div>
+                            <div class="mb-4 p-3 bg-light rounded-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-semibold">Estimated Price:</span>
+                                    <span class="fs-4 fw-bold text-primary" id="repairPrice">₹0</span>
+                                </div>
+                                <small class="text-muted">* Final price may vary based on diagnosis</small>
+                            </div>
+                            <button type="submit" class="btn add-to-cart-btn">
+                                <i class="bi bi-calendar-check"></i> Submit Booking
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Page -->
+    <section id="page-bookings" class="page-section">
+        <div class="container py-5">
+            <h2 class="fw-bold mb-4">My Repair Bookings</h2>
+            <div class="dashboard-card">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Device</th>
+                                <th>Issue</th>
+                                <th>Date</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myBookingsTable">
+                            <!-- Bookings loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Orders Page -->
+    <section id="page-orders" class="page-section">
+        <div class="container py-5">
+            <h2 class="fw-bold mb-4">My Orders</h2>
+            <div class="dashboard-card">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myOrdersTable">
+                            <!-- Orders loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="page-contact" class="page-section">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="fw-bold mb-4">Get In Touch</h2>
+                    <p class="text-muted mb-4">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-0">Address</h6>
+                                <p class="text-muted mb-0">123 Mobile Street, Tech City, India - 400001</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-0">Phone</h6>
+                                <p class="text-muted mb-0">+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-0">Email</h6>
+                                <p class="text-muted mb-0">support@mobilehub.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 1.2rem; background: #25D366;">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold mb-0">WhatsApp</h6>
+                                <a href="https://wa.me/919876543210" target="_blank" class="text-decoration-none">+91 98765 43210</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="repair-form" style="box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <h4 class="fw-bold mb-4">Send us a Message</h4>
+                        <form id="contactForm" onsubmit="submitContact(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn add-to-cart-btn">
+                                <i class="bi bi-send"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="page-login" class="page-section">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="repair-form" style="box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-circle" style="font-size: 4rem; color: var(--primary-color);"></i>
+                            <h4 class="fw-bold mt-2">Welcome Back</h4>
+                            <p class="text-muted">Login to your account</p>
+                        </div>
+                        <form id="loginForm" onsubmit="handleLogin(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="loginEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <button type="submit" class="btn add-to-cart-btn mb-3">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                            <p class="text-center text-muted">
+                                Don't have an account? <a href="#" onclick="showPage('register')">Register</a>
+                            </p>
+                            <hr>
+                            <p class="text-center">
+                                <small class="text-muted">Admin Login: admin@mobilehub.com / admin123</small><br>
+                                <small class="text-muted">Customer: customer@test.com / customer123</small>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Page -->
+    <section id="page-register" class="page-section">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="repair-form" style="box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-plus" style="font-size: 4rem; color: var(--primary-color);"></i>
+                            <h4 class="fw-bold mt-2">Create Account</h4>
+                            <p class="text-muted">Register to get started</p>
+                        </div>
+                        <form id="registerForm" onsubmit="handleRegister(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="regFirstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="regLastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="regEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="regPhone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="regPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="regConfirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn add-to-cart-btn mb-3">
+                                <i class="bi bi-person-plus"></i> Register
+                            </button>
+                            <p class="text-center text-muted">
+                                Already have an account? <a href="#" onclick="showPage('login')">Login</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="page-admin" class="page-section">
+        <div class="row g-0">
+            <!-- Admin Sidebar -->
+            <div class="col-lg-2 admin-sidebar d-none d-lg-block">
+                <div class="px-3 mb-4">
+                    <span class="text-white-50 small text-uppercase">Dashboard</span>
+                </div>
+                <a href="#" class="admin-nav-link active" onclick="showAdminTab('dashboard')">
+                    <i class="bi bi-grid-1x2"></i> Dashboard
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showAdminTab('bookings')">
+                    <i class="bi bi-calendar-check"></i> Bookings
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showAdminTab('products')">
+                    <i class="bi bi-phone"></i> Products
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showAdminTab('orders')">
+                    <i class="bi bi-bag-check"></i> Orders
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showAdminTab('services')">
+                    <i class="bi bi-tools"></i> Services
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showAdminTab('customers')">
+                    <i class="bi bi-people"></i> Customers
+                </a>
+                <div class="px-3 mt-4 mb-2">
+                    <span class="text-white-50 small text-uppercase">Account</span>
+                </div>
+                <a href="#" class="admin-nav-link" onclick="handleLogout()">
+                    <i class="bi bi-box-arrow-left"></i> Logout
+                </a>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="col-lg-10">
+                <div class="p-4">
+                    <!-- Dashboard Tab -->
+                    <div id="adminTab-dashboard" class="admin-tab">
+                        <h4 class="fw-bold mb-4">Dashboard Overview</h4>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <p class="mb-1 opacity-75">Total Bookings</p>
+                                            <p class="stat-number mb-0" id="statBookings">0</p>
+                                        </div>
+                                        <i class="bi bi-calendar-check" style="font-size: 2rem; opacity: 0.5;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card accent">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <p class="mb-1 opacity-75">Pending Repairs</p>
+                                            <p class="stat-number mb-0" id="statPending">0</p>
+                                        </div>
+                                        <i class="bi bi-clock-history" style="font-size: 2rem; opacity: 0.5;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card success">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <p class="mb-1 opacity-75">Total Sales</p>
+                                            <p class="stat-number mb-0" id="statSales">₹0</p>
+                                        </div>
+                                        <i class="bi bi-currency-rupee" style="font-size: 2rem; opacity: 0.5;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card warning">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <p class="mb-1 opacity-75">Total Orders</p>
+                                            <p class="stat-number mb-0" id="statOrders">0</p>
+                                        </div>
+                                        <i class="bi bi-bag" style="font-size: 2rem; opacity: 0.5;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-lg-8">
+                                <div class="dashboard-card">
+                                    <h5 class="fw-bold mb-3">Recent Bookings</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-modern">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Customer</th>
+                                                    <th>Device</th>
+                                                    <th>Issue</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="recentBookingsTable">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="dashboard-card">
+                                    <h5 class="fw-bold mb-3">Recent Orders</h5>
+                                    <div id="recentOrdersList">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Tab -->
+                    <div id="adminTab-bookings" class="admin-tab" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Manage Bookings</h4>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="table-responsive">
+                                <table class="table table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Customer</th>
+                                            <th>Phone</th>
+                                            <th>Device</th>
+                                            <th>Issue</th>
+                                            <th>Price</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminBookingsTable">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div id="adminTab-products" class="admin-tab" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Manage Products</h4>
+                            <button class="btn btn-primary" onclick="openProductModal()">
+                                <i class="bi bi-plus-lg"></i> Add Product
+                            </button>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="table-responsive">
+                                <table class="table table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Image</th>
+                                            <th>Name</th>
+                                            <th>Brand</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminProductsTable">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Tab -->
+                    <div id="adminTab-orders" class="admin-tab" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Manage Orders</h4>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="table-responsive">
+                                <table class="table table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Products</th>
+                                            <th>Total</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminOrdersTable">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Tab -->
+                    <div id="adminTab-services" class="admin-tab" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Manage Repair Services</h4>
+                            <button class="btn btn-primary" onclick="openServiceModal()">
+                                <i class="bi bi-plus-lg"></i> Add Service
+                            </button>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="table-responsive">
+                                <table class="table table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Service Name</th>
+                                            <th>Description</th>
+                                            <th>Price</th>
+                                            <th>Duration</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminServicesTable">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Tab -->
+                    <div id="adminTab-customers" class="admin-tab" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold mb-0">Manage Customers</h4>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="table-responsive">
+                                <table class="table table-modern">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Registered</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCustomersTable">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-cart3"></i> Shopping Cart</h5>
+                <button class="btn btn-link text-white" onclick="toggleCart()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div class="cart-body" id="cartItems">
+            <p class="text-center text-muted py-5">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between mb-3">
+                <span class="fw-bold">Total:</span>
+                <span class="fw-bold fs-5" id="cartTotal">₹0</span>
+            </div>
+            <button class="btn add-to-cart-btn" onclick="checkout()">
+                <i class="bi bi-credit-card"></i> Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="productForm" onsubmit="saveProduct(event)">
+                        <input type="hidden" id="productId">
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Brand</label>
+                            <select class="form-select" id="productBrand" required>
+                                <option value="Apple">Apple</option>
+                                <option value="Samsung">Samsung</option>
+                                <option value="OnePlus">OnePlus</option>
+                                <option value="Xiaomi">Xiaomi</option>
+                                <option value="Oppo">Oppo</option>
+                                <option value="Vivo">Vivo</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (₹)</label>
+                                <input type="number" class="form-control" id="productPrice" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Old Price (₹)</label>
+                                <input type="number" class="form-control" id="productOldPrice">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number" class="form-control" id="productStock" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn add-to-cart-btn">Save Product</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div class="modal fade" id="addServiceModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="serviceModalLabel">Add New Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="serviceForm" onsubmit="saveService(event)">
+                        <input type="hidden" id="serviceId">
+                        <div class="mb-3">
+                            <label class="form-label">Service Name</label>
+                            <input type="text" class="form-control" id="serviceName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="serviceDescription" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (₹)</label>
+                                <input type="number" class="form-control" id="servicePrice" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Duration</label>
+                                <input type="text" class="form-control" id="serviceDuration" placeholder="e.g., 2-3 hours">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn add-to-cart-btn">Save Service</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-phone-fill" style="color: var(--accent-color);"></i> MobileHub</h5>
+                    <p class="text-white-50">Your trusted partner for mobile repair services and premium smartphones. Quality service guaranteed.</p>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="https://wa.me/919876543210" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="showPage('home')" class="footer-link">Home</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('products')" class="footer-link">Shop</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('repair')" class="footer-link">Repair</a></li>
+                        <li class="mb-2"><a href="#" onclick="showPage('contact')" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="footer-link">Screen Repair</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Battery Replacement</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Water Damage</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link">Software Fix</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>123 Mobile Street, Tech City</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i>+91 98765 43210</li>
+                        <li class="mb-2"><i class="bi bi-envelope me-2"></i>support@mobilehub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="text-center text-white-50">
+                <p class="mb-0">&copy; 2024 MobileHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919876543210?text=Hi, I need help with mobile repair/purchase" target="_blank" class="whatsapp-float">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="toast" class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    Operation successful!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ==================== DATA STORAGE ====================
+        const DATA = {
+            products: [
+                { id: 1, name: 'iPhone 15 Pro Max', brand: 'Apple', price: 159900, oldPrice: 169900, stock: 10, description: 'Latest Apple flagship with A17 Pro chip', icon: 'bi-apple' },
+                { id: 2, name: 'Samsung Galaxy S24 Ultra', brand: 'Samsung', price: 134999, oldPrice: 149999, stock: 8, description: '200MP camera, S Pen included', icon: 'bi-phone' },
+                { id: 3, name: 'OnePlus 12', brand: 'OnePlus', price: 64999, oldPrice: 69999, stock: 15, description: 'Snapdragon 8 Gen 3, Hasselblad cameras', icon: 'bi-phone' },
+                { id: 4, name: 'Xiaomi 14', brand: 'Xiaomi', price: 59999, oldPrice: 64999, stock: 20, description: 'Leica optics, Snapdragon 8 Gen 3', icon: 'bi-phone' },
+                { id: 5, name: 'iPhone 15', brand: 'Apple', price: 79900, oldPrice: 84900, stock: 12, description: 'Dynamic Island, A16 Bionic', icon: 'bi-apple' },
+                { id: 6, name: 'Samsung Galaxy A54', brand: 'Samsung', price: 38999, oldPrice: 42999, stock: 25, description: 'Super AMOLED, 5000mAh battery', icon: 'bi-phone' },
+                { id: 7, name: 'OnePlus Nord 3', brand: 'OnePlus', price: 33999, oldPrice: 36999, stock: 18, description: 'Dimensity 9000, 80W charging', icon: 'bi-phone' },
+                { id: 8, name: 'Xiaomi Redmi Note 13 Pro', brand: 'Xiaomi', price: 24999, oldPrice: 27999, stock: 30, description: '200MP camera, AMOLED display', icon: 'bi-phone' }
+            ],
+            services: [
+                { id: 1, name: 'Screen Replacement', description: 'Original screen replacement for all brands', price: 2500, duration: '2-3 hours', icon: 'bi-display' },
+                { id: 2, name: 'Battery Replacement', description: 'Genuine battery replacement with warranty', price: 1000, duration: '1 hour', icon: 'bi-battery-charging' },
+                { id: 3, name: 'Charging Port Repair', description: 'Fix charging issues and port replacement', price: 800, duration: '1-2 hours', icon: 'bi-plug' },
+                { id: 4, name: 'Water Damage Repair', description: 'Complete water damage assessment and repair', price: 1500, duration: '24-48 hours', icon: 'bi-droplet' },
+                { id: 5, name: 'Software Fix', description: 'OS issues, app problems, data recovery', price: 500, duration: '1-2 hours', icon: 'bi-gear' },
+                { id: 6, name: 'Camera Repair', description: 'Front and back camera replacement', price: 1200, duration: '2-3 hours', icon: 'bi-camera' }
+            ],
+            bookings: [
+                { id: 'BK001', name: 'Rahul Sharma', phone: '9876543210', brand: 'Samsung', model: 'Galaxy S23', issue: 'Screen Replacement', price: 2500, status: 'pending', date: '2024-01-15', userId: 2 },
+                { id: 'BK002', name: 'Priya Patel', phone: '9876543211', brand: 'Apple', model: 'iPhone 14', issue: 'Battery Replacement', price: 1000, status: 'in-progress', date: '2024-01-14', userId: 2 }
+            ],
+            orders: [
+                { id: 'ORD001', userId: 2, products: [{ id: 1, name: 'iPhone 15 Pro Max', quantity: 1, price: 159900 }], total: 159900, status: 'delivered', date: '2024-01-10' }
+            ],
+            users: [
+                { id: 1, email: 'admin@mobilehub.com', password: 'admin123', role: 'admin', firstName: 'Admin', lastName: 'User', phone: '9999999999' },
+                { id: 2, email: 'customer@test.com', password: 'customer123', role: 'customer', firstName: 'John', lastName: 'Doe', phone: '9876543210' }
+            ],
+            models: {
+                'Apple': ['iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15', 'iPhone 14 Pro Max', 'iPhone 14', 'iPhone 13', 'iPhone 12', 'iPhone SE'],
+                'Samsung': ['Galaxy S24 Ultra', 'Galaxy S24+', 'Galaxy S24', 'Galaxy S23', 'Galaxy A54', 'Galaxy A34', 'Galaxy M54'],
+                'OnePlus': ['OnePlus 12', 'OnePlus 11', 'OnePlus Nord 3', 'OnePlus Nord CE 3', 'OnePlus 10T'],
+                'Xiaomi': ['Xiaomi 14', 'Xiaomi 13 Pro', 'Redmi Note 13 Pro', 'Redmi Note 12', 'POCO F5'],
+                'Oppo': ['Find X7 Ultra', 'Reno 11 Pro', 'Reno 10', 'A79', 'F25 Pro'],
+                'Vivo': ['X100 Pro', 'V30 Pro', 'V29', 'Y100', 'T2 Pro']
+            }
+        };
+
+        // Load data from localStorage or use defaults
+        function loadData() {
+            const stored = localStorage.getItem('mobileHubData');
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                Object.assign(DATA, parsed);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('mobileHubData', JSON.stringify(DATA));
+        }
+
+        // Current user state
+        let currentUser = null;
+        let cart = [];
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            loadCart();
+            checkAuth();
+            renderFeaturedProducts();
+            renderAllProducts();
+            renderRepairServices();
+            updateCartUI();
+        });
+
+        // ==================== PAGE NAVIGATION ====================
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected page
+            const pageSection = document.getElementById(`page-${page}`);
+            if (pageSection) {
+                pageSection.classList.add('active');
+            }
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Load specific page data
+            if (page === 'admin') {
+                updateDashboardStats();
+                renderAdminBookings();
+                renderAdminProducts();
+                renderAdminOrders();
+                renderAdminServices();
+                renderAdminCustomers();
+            } else if (page === 'bookings') {
+                renderMyBookings();
+            } else if (page === 'orders') {
+                renderMyOrders();
+            }
+        }
+
+        function showAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
+            document.getElementById(`adminTab-${tab}`).style.display = 'block';
+            
+            document.querySelectorAll('.admin-nav-link').forEach(link => link.classList.remove('active'));
+            event.target.closest('.admin-nav-link').classList.add('active');
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function checkAuth() {
+            const storedUser = localStorage.getItem('currentUser');
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+                updateAuthUI();
+            }
+        }
+
+        function updateAuthUI() {
+            const authNav = document.getElementById('authNav');
+            if (currentUser) {
+                let navItems = `
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> ${currentUser.firstName}
+                    </a>
+                    <ul class="dropdown-menu">
+                `;
+                if (currentUser.role === 'admin') {
+                    navItems += `<li><a class="dropdown-item" href="#" onclick="showPage('admin')"><i class="bi bi-speedometer2"></i> Dashboard</a></li>`;
+                } else {
+                    navItems += `
+                        <li><a class="dropdown-item" href="#" onclick="showPage('bookings')"><i class="bi bi-calendar-check"></i> My Bookings</a></li>
+                        <li><a class="dropdown-item" href="#" onclick="showPage('orders')"><i class="bi bi-bag"></i> My Orders</a></li>
+                    `;
+                }
+                navItems += `
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>`;
+                authNav.innerHTML = navItems;
+                authNav.classList.add('dropdown');
+            } else {
+                authNav.innerHTML = `<a class="nav-link" href="#" onclick="showPage('login')"><i class="bi bi-person-circle"></i> Login</a>`;
+                authNav.classList.remove('dropdown');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = DATA.users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateAuthUI();
+                showToast('Login successful!', 'success');
+                if (user.role === 'admin') {
+                    showPage('admin');
+                } else {
+                    showPage('home');
+                }
+            } else {
+                showToast('Invalid email or password!', 'danger');
+            }
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const firstName = document.getElementById('regFirstName').value;
+            const lastName = document.getElementById('regLastName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'danger');
+                return;
+            }
+
+            if (DATA.users.find(u => u.email === email)) {
+                showToast('Email already exists!', 'danger');
+                return;
+            }
+
+            const newUser = {
+                id: DATA.users.length + 1,
+                email,
+                password,
+                role: 'customer',
+                firstName,
+                lastName,
+                phone
+            };
+
+            DATA.users.push(newUser);
+            saveData();
+            showToast('Registration successful! Please login.', 'success');
+            showPage('login');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showToast('Logged out successfully!', 'success');
+            showPage('home');
+        }
+
+        // ==================== PRODUCTS ====================
+        function renderFeaturedProducts() {
+            const container = document.getElementById('featuredProducts');
+            const featured = DATA.products.slice(0, 4);
+            container.innerHTML = featured.map(p => createProductCard(p)).join('');
+        }
+
+        function renderAllProducts() {
+            const container = document.getElementById('allProducts');
+            container.innerHTML = DATA.products.map(p => createProductCard(p)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="${product.icon || 'bi-phone'}"></i>
+                        </div>
+                        <div class="product-body">
+                            <span class="badge bg-primary mb-2">${product.brand}</span>
+                            <h5 class="product-title">${product.name}</h5>
+                            <div class="mb-3">
+                                <span class="product-price">₹${product.price.toLocaleString()}</span>
+                                ${product.oldPrice ? `<span class="product-old-price ms-2">₹${product.oldPrice.toLocaleString()}</span>` : ''}
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="add-to-cart-btn flex-grow-1" onclick="addToCart(${product.id})">
+                                    <i class="bi bi-cart-plus"></i> Add
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="viewProduct(${product.id})">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewProduct(id) {
+            const product = DATA.products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('productModalTitle').textContent = product.name;
+            document.getElementById('productModalBody').innerHTML = `
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="product-image" style="height: 300px;">
+                            <i class="${product.icon || 'bi-phone'}" style="font-size: 6rem;"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-primary mb-2">${product.brand}</span>
+                        <h4 class="fw-bold">${product.name}</h4>
+                        <p class="text-muted">${product.description || 'No description available.'}</p>
+                        <div class="mb-3">
+                            <span class="product-price fs-3">₹${product.price.toLocaleString()}</span>
+                            ${product.oldPrice ? `<span class="product-old-price fs-5 ms-2">₹${product.oldPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        <p class="text-success"><i class="bi bi-check-circle"></i> In Stock: ${product.stock} units</p>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id}); bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline-success" onclick="buyNow(${product.id})">
+                                <i class="bi bi-bag-check"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('productModal')).show();
+        }
+
+        function filterProducts() {
+            const brands = [];
+            ['Apple', 'Samsung', 'OnePlus', 'Xiaomi'].forEach(brand => {
+                if (document.getElementById(`filter${brand}`)?.checked) {
+                    brands.push(brand);
+                }
+            });
+
+            const priceRange = document.getElementById('priceFilter').value;
+            
+            let filtered = DATA.products;
+            
+            if (brands.length > 0) {
+                filtered = filtered.filter(p => brands.includes(p.brand));
+            }
+
+            if (priceRange) {
+                const [min, max] = priceRange.split('-').map(Number);
+                filtered = filtered.filter(p => p.price >= min && p.price <= max);
+            }
+
+            const container = document.getElementById('allProducts');
+            if (filtered.length > 0) {
+                container.innerHTML = filtered.map(p => createProductCard(p)).join('');
+            } else {
+                container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">No products found matching your criteria.</p></div>';
+            }
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('[id^="filter"]').forEach(el => el.checked = false);
+            document.getElementById('priceFilter').value = '';
+            renderAllProducts();
+        }
+
+        function sortProducts() {
+            const sortBy = document.getElementById('sortProducts').value;
+            let sorted = [...DATA.products];
+            
+            switch(sortBy) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    sorted.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+
+            const container = document.getElementById('allProducts');
+            container.innerHTML = sorted.map(p => createProductCard(p)).join('');
+        }
+
+        // ==================== CART ====================
+        function loadCart() {
+            const storedCart = localStorage.getItem('cart');
+            if (storedCart) {
+                cart = JSON.parse(storedCart);
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function addToCart(productId) {
+            const product = DATA.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`${product.name} added to cart!`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-muted py-5">Your cart is empty</p>';
+                cartTotal.textContent = '₹0';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="flex-shrink-0" style="width: 60px; height: 60px; background: #f0f0f0; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="${item.icon || 'bi-phone'}" style="font-size: 1.5rem; color: var(--primary-color);"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">${item.name}</h6>
+                            <p class="mb-1 text-primary fw-bold">₹${item.price.toLocaleString()}</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                                <button class="btn btn-sm btn-outline-danger ms-auto" onclick="removeFromCart(${item.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `₹${total.toLocaleString()}`;
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                showToast('Please login to checkout!', 'warning');
+                toggleCart();
+                showPage('login');
+                return;
+            }
+
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'warning');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const order = {
+                id: `ORD${String(DATA.orders.length + 1).padStart(3, '0')}`,
+                userId: currentUser.id,
+                products: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    quantity: item.quantity,
+                    price: item.price
+                })),
+                total,
+                status: 'processing',
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            DATA.orders.push(order);
+            saveData();
+            
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCart();
+            
+            showToast('Order placed successfully!', 'success');
+            showPage('orders');
+            renderMyOrders();
+        }
+
+        function buyNow(productId) {
+            addToCart(productId);
+            bootstrap.Modal.getInstance(document.getElementById('productModal'))?.hide();
+            toggleCart();
+        }
+
+        // ==================== REPAIR SERVICES ====================
+        function renderRepairServices() {
+            const container = document.getElementById('repairServices');
+            container.innerHTML = DATA.services.map(s => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="${s.icon}"></i>
+                        </div>
+                        <h5 class="fw-bold">${s.name}</h5>
+                        <p class="text-muted">${s.description}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="text-primary fw-bold fs-5">₹${s.price.toLocaleString()}</span>
+                            <span class="badge bg-light text-dark"><i class="bi bi-clock"></i> ${s.duration}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateQuickModels() {
+            updateModels('quickBrand', 'quickModel');
+        }
+
+        function updateRepairModels() {
+            updateModels('repairBrand', 'repairModel');
+        }
+
+        function updateModels(brandId, modelId) {
+            const brand = document.getElementById(brandId).value;
+            const modelSelect = document.getElementById(modelId);
+            modelSelect.innerHTML = '<option value="">Select Model</option>';
+            
+            if (brand && DATA.models[brand]) {
+                DATA.models[brand].forEach(model => {
+                    modelSelect.innerHTML += `<option value="${model}">${model}</option>`;
+                });
+            }
+        }
+
+        function updateQuickPrice() {
+            const issue = document.getElementById('quickIssue');
+            const price = issue.options[issue.selectedIndex]?.dataset.price || 0;
+            document.getElementById('quickPrice').textContent = `₹${parseInt(price).toLocaleString()}`;
+        }
+
+        function updateRepairPrice() {
+            const issue = document.getElementById('repairIssue');
+            const price = issue.options[issue.selectedIndex]?.dataset.price || 0;
+            document.getElementById('repairPrice').textContent = `₹${parseInt(price).toLocaleString()}`;
+        }
+
+        function submitQuickRepair(event) {
+            event.preventDefault();
+            showPage('repair');
+            // Pre-fill the repair form
+            document.getElementById('repairBrand').value = document.getElementById('quickBrand').value;
+            updateRepairModels();
+            document.getElementById('repairModel').value = document.getElementById('quickModel').value;
+            document.getElementById('repairIssue').value = document.getElementById('quickIssue').value;
+            updateRepairPrice();
+        }
+
+        function submitRepairBooking(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                showToast('Please login to book a repair!', 'warning');
+                showPage('login');
+                return;
+            }
+
+            const issueSelect = document.getElementById('repairIssue');
+            const booking = {
+                id: `BK${String(DATA.bookings.length + 1).padStart(3, '0')}`,
+                name: document.getElementById('repairName').value,
+                phone: document.getElementById('repairPhone').value,
+                brand: document.getElementById('repairBrand').value,
+                model: document.getElementById('repairModel').value,
+                issue: issueSelect.value,
+                price: parseInt(issueSelect.options[issueSelect.selectedIndex].dataset.price),
+                details: document.getElementById('repairDetails').value,
+                status: 'pending',
+                date: new Date().toISOString().split('T')[0],
+                userId: currentUser.id
+            };
+
+            DATA.bookings.push(booking);
+            saveData();
+            
+            document.getElementById('repairBookingForm').reset();
+            document.getElementById('repairPrice').textContent = '₹0';
+            
+            showToast('Repair booking submitted successfully!', 'success');
+            showPage('bookings');
+            renderMyBookings();
+        }
+
+        // ==================== MY BOOKINGS ====================
+        function renderMyBookings() {
+            const tbody = document.getElementById('myBookingsTable');
+            const userBookings = currentUser ? DATA.bookings.filter(b => b.userId === currentUser.id) : [];
+            
+            if (userBookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No bookings found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = userBookings.map(b => `
+                <tr>
+                    <td><strong>${b.id}</strong></td>
+                    <td>${b.brand} ${b.model}</td>
+                    <td>${b.issue}</td>
+                    <td>${b.date}</td>
+                    <td>₹${b.price.toLocaleString()}</td>
+                    <td><span class="badge status-${b.status === 'pending' ? 'pending' : b.status === 'in-progress' ? 'progress' : 'completed'}">${b.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== MY ORDERS ====================
+        function renderMyOrders() {
+            const tbody = document.getElementById('myOrdersTable');
+            const userOrders = currentUser ? DATA.orders.filter(o => o.userId === currentUser.id) : [];
+            
+            if (userOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">No orders found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = userOrders.map(o => `
+                <tr>
+                    <td><strong>${o.id}</strong></td>
+                    <td>${o.products.map(p => `${p.name} (x${p.quantity})`).join(', ')}</td>
+                    <td>₹${o.total.toLocaleString()}</td>
+                    <td>${o.date}</td>
+                    <td><span class="badge status-${o.status === 'processing' ? 'pending' : o.status === 'shipped' ? 'progress' : 'completed'}">${o.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // ==================== ADMIN FUNCTIONS ====================
+        function updateDashboardStats() {
+            document.getElementById('statBookings').textContent = DATA.bookings.length;
+            document.getElementById('statPending').textContent = DATA.bookings.filter(b => b.status === 'pending').length;
+            document.getElementById('statOrders').textContent = DATA.orders.length;
+            
+            const totalSales = DATA.orders.reduce((sum, o) => sum + o.total, 0);
+            document.getElementById('statSales').textContent = `₹${totalSales.toLocaleString()}`;
+
+            // Recent bookings
+            const recentBookings = DATA.bookings.slice(-5).reverse();
+            document.getElementById('recentBookingsTable').innerHTML = recentBookings.map(b => `
+                <tr>
+                    <td>${b.id}</td>
+                    <td>${b.name}</td>
+                    <td>${b.brand} ${b.model}</td>
+                    <td>${b.issue}</td>
+                    <td><span class="badge status-${b.status === 'pending' ? 'pending' : b.status === 'in-progress' ? 'progress' : 'completed'}">${b.status}</span></td>
+                </tr>
+            `).join('');
+
+            // Recent orders
+            const recentOrders = DATA.orders.slice(-5).reverse();
+            document.getElementById('recentOrdersList').innerHTML = recentOrders.map(o => `
+                <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+                    <div>
+                        <strong>${o.id}</strong>
+                        <br><small class="text-muted">${o.date}</small>
+                    </div>
+                    <span class="fw-bold text-success">₹${o.total.toLocaleString()}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminBookings() {
+            const tbody = document.getElementById('adminBookingsTable');
+            tbody.innerHTML = DATA.bookings.map(b => `
+                <tr>
+                    <td>${b.id}</td>
+                    <td>${b.name}</td>
+                    <td>${b.phone}</td>
+                    <td>${b.brand} ${b.model}</td>
+                    <td>${b.issue}</td>
+                    <td>₹${b.price.toLocaleString()}</td>
+                    <td>${b.date}</td>
+                    <td><span class="badge status-${b.status === 'pending' ? 'pending' : b.status === 'in-progress' ? 'progress' : 'completed'}">${b.status}</span></td>
+                    <td>
+                        <select class="form-select form-select-sm" onchange="updateBookingStatus('${b.id}', this.value)" style="width: 120px;">
+                            <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>Pending</option>
+                            <option value="in-progress" ${b.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                            <option value="completed" ${b.status === 'completed' ? 'selected' : ''}>Completed</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateBookingStatus(id, status) {
+            const booking = DATA.bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = status;
+                saveData();
+                renderAdminBookings();
+                updateDashboardStats();
+                showToast('Booking status updated!', 'success');
+            }
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('adminProductsTable');
+            tbody.innerHTML = DATA.products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><i class="${p.icon || 'bi-phone'}" style="font-size: 1.5rem; color: var(--primary-color);"></i></td>
+                    <td>${p.name}</td>
+                    <td>${p.brand}</td>
+                    <td>₹${p.price.toLocaleString()}</td>
+                    <td>${p.stock}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(${p.id})"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${p.id})"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openProductModal(id = null) {
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('productModalLabel').textContent = 'Add New Product';
+            
+            if (id) {
+                const product = DATA.products.find(p => p.id === id);
+                if (product) {
+                    document.getElementById('productId').value = product.id;
+                    document.getElementById('productName').value = product.name;
+                    document.getElementById('productBrand').value = product.brand;
+                    document.getElementById('productPrice').value = product.price;
+                    document.getElementById('productOldPrice').value = product.oldPrice || '';
+                    document.getElementById('productStock').value = product.stock;
+                    document.getElementById('productDescription').value = product.description || '';
+                    document.getElementById('productModalLabel').textContent = 'Edit Product';
+                }
+            }
+            
+            new bootstrap.Modal(document.getElementById('addProductModal')).show();
+        }
+
+        function editProduct(id) {
+            openProductModal(id);
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('productId').value;
+            const productData = {
+                name: document.getElementById('productName').value,
+                brand: document.getElementById('productBrand').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                oldPrice: parseInt(document.getElementById('productOldPrice').value) || null,
+                stock: parseInt(document.getElementById('productStock').value),
+                description: document.getElementById('productDescription').value,
+                icon: 'bi-phone'
+            };
+
+            if (id) {
+                const index = DATA.products.findIndex(p => p.id === parseInt(id));
+                if (index !== -1) {
+                    DATA.products[index] = { ...DATA.products[index], ...productData };
+                }
+            } else {
+                productData.id = DATA.products.length + 1;
+                DATA.products.push(productData);
+            }
+
+            saveData();
+            bootstrap.Modal.getInstance(document.getElementById('addProductModal')).hide();
+            renderAdminProducts();
+            renderAllProducts();
+            renderFeaturedProducts();
+            showToast('Product saved successfully!', 'success');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                DATA.products = DATA.products.filter(p => p.id !== id);
+                saveData();
+                renderAdminProducts();
+                renderAllProducts();
+                renderFeaturedProducts();
+                showToast('Product deleted!', 'success');
+            }
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('adminOrdersTable');
+            tbody.innerHTML = DATA.orders.map(o => {
+                const user = DATA.users.find(u => u.id === o.userId);
+                return `
+                    <tr>
+                        <td>${o.id}</td>
+                        <td>${user ? `${user.firstName} ${user.lastName}` : 'Unknown'}</td>
+                        <td>${o.products.map(p => `${p.name} (x${p.quantity})`).join(', ')}</td>
+                        <td>₹${o.total.toLocaleString()}</td>
+                        <td>${o.date}</td>
+                        <td><span class="badge status-${o.status === 'processing' ? 'pending' : o.status === 'shipped' ? 'progress' : 'completed'}">${o.status}</span></td>
+                        <td>
+                            <select class="form-select form-select-sm" onchange="updateOrderStatus('${o.id}', this.value)" style="width: 120px;">
+                                <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
+                                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateOrderStatus(id, status) {
+            const order = DATA.orders.find(o => o.id === id);
+            if (order) {
+                order.status = status;
+                saveData();
+                renderAdminOrders();
+                showToast('Order status updated!', 'success');
+            }
+        }
+
+        function renderAdminServices() {
+            const tbody = document.getElementById('adminServicesTable');
+            tbody.innerHTML = DATA.services.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.description}</td>
+                    <td>₹${s.price.toLocaleString()}</td>
+                    <td>${s.duration}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editService(${s.id})"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteService(${s.id})"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openServiceModal(id = null) {
+            document.getElementById('serviceForm').reset();
+            document.getElementById('serviceId').value = '';
+            document.getElementById('serviceModalLabel').textContent = 'Add New Service';
+            
+            if (id) {
+                const service = DATA.services.find(s => s.id === id);
+                if (service) {
+                    document.getElementById('serviceId').value = service.id;
+                    document.getElementById('serviceName').value = service.name;
+                    document.getElementById('serviceDescription').value = service.description || '';
+                    document.getElementById('servicePrice').value = service.price;
+                    document.getElementById('serviceDuration').value = service.duration || '';
+                    document.getElementById('serviceModalLabel').textContent = 'Edit Service';
+                }
+            }
+            
+            new bootstrap.Modal(document.getElementById('addServiceModal')).show();
+        }
+
+        function editService(id) {
+            openServiceModal(id);
+        }
+
+        function saveService(event) {
+            event.preventDefault();
+            
+            const id = document.getElementById('serviceId').value;
+            const serviceData = {
+                name: document.getElementById('serviceName').value,
+                description: document.getElementById('serviceDescription').value,
+                price: parseInt(document.getElementById('servicePrice').value),
+                duration: document.getElementById('serviceDuration').value,
+                icon: 'bi-tools'
+            };
+
+            if (id) {
+                const index = DATA.services.findIndex(s => s.id === parseInt(id));
+                if (index !== -1) {
+                    DATA.services[index] = { ...DATA.services[index], ...serviceData };
+                }
+            } else {
+                serviceData.id = DATA.services.length + 1;
+                DATA.services.push(serviceData);
+            }
+
+            saveData();
+            bootstrap.Modal.getInstance(document.getElementById('addServiceModal')).hide();
+            renderAdminServices();
+            renderRepairServices();
+            showToast('Service saved successfully!', 'success');
+        }
+
+        function deleteService(id) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                DATA.services = DATA.services.filter(s => s.id !== id);
+                saveData();
+                renderAdminServices();
+                renderRepairServices();
+                showToast('Service deleted!', 'success');
+            }
+        }
+
+        function renderAdminCustomers() {
+            const tbody = document.getElementById('adminCustomersTable');
+            const customers = DATA.users.filter(u => u.role === 'customer');
+            tbody.innerHTML = customers.map(c => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>${c.firstName} ${c.lastName}</td>
+                    <td>${c.email}</td>
+                    <td>${c.phone}</td>
+                    <td>-</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteCustomer(${c.id})"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteCustomer(id) {
+            if (confirm('Are you sure you want to delete this customer?')) {
+                DATA.users = DATA.users.filter(u => u.id !== id);
+                saveData();
+                renderAdminCustomers();
+                showToast('Customer deleted!', 'success');
+            }
+        }
+
+        // ==================== CONTACT FORM ====================
+        function submitContact(event) {
+            event.preventDefault();
+            showToast('Message sent successfully! We will get back to you soon.', 'success');
+            event.target.reset();
+        }
+
+        // ==================== TOAST NOTIFICATION ====================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toastMessage.textContent = message;
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+        }
+    </script>
+</body>
+</html>
